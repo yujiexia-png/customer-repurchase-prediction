@@ -35,8 +35,4 @@ Under results/held_out, scores.csv contains the test table (month 0 pools all th
 
 Expected pooled test Brier scores across 6,535 rows are 0.243627 (constant), 0.240798 (recency), 0.212346 (logistic) and 0.211796 (network). The network predicted 32.28% on average, below the observed 38.90%. See the report for interpretation, limitations and AI disclosure.
 
-## Repository history
-
-The analysis was developed locally and uploaded to GitHub after it was finished, so the commit history reflects the upload rather than the development timeline. The procedure above is enforced by the code itself rather than by the commit timestamps.
-
 
