@@ -6,3 +6,4 @@ results/local-*
 *.out
 .env
 .cache/
+results/
