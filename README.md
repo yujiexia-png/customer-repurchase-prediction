@@ -29,10 +29,14 @@ D. Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Le
 
 Development files appear under results/development. Use main/scores.csv for the report table (month 0 pools June–August), main/monthly.pdf and main/curve.pdf for the figures, and main/state.json for the fitted parameters and interval. The deduplicated directory contains the sensitivity analysis. Timings vary by machine.
 
-Across 5,953 validation rows, pooled Brier selects the network (0.182363) over logistic regression (0.182473). The paired interval includes zero. The selection and evaluation procedure was recorded in commit f1f1726 before test scoring. The test command does not refit or retune the models.
+Across 5,953 validation rows, pooled Brier selects the network (0.182363) over logistic regression (0.182473). The paired interval includes zero. The selection rule, candidate grid and fitted parameters were fixed on the development data before the September–November months were scored. evaluate_fixed.py enforces this in code: it refuses to run unless the saved development decision matches, replays validation first, and never refits or retunes the models on test data.
 
 Under results/held_out, scores.csv contains the test table (month 0 pools all three months), summary.json gives the paired customer bootstrap interval for network minus logistic Brier, and monthly_rates.pdf compares the mean network forecast with observed repurchase. Predictions and CPU timing are also saved. The generated results directory is intentionally excluded from Git.
 
 Expected pooled test Brier scores across 6,535 rows are 0.243627 (constant), 0.240798 (recency), 0.212346 (logistic) and 0.211796 (network). The network predicted 32.28% on average, below the observed 38.90%. See the report for interpretation, limitations and AI disclosure.
+
+## Repository history
+
+The analysis was developed locally and uploaded to GitHub after it was finished, so the commit history reflects the upload rather than the development timeline. The procedure above is enforced by the code itself rather than by the commit timestamps.
 
 
