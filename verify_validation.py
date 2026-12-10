@@ -53,11 +53,11 @@ def boundaries():
     close([m["brier"],m["AP"],m["top10"]],[.25,2/3,2/3])
 
 
-def independent_rows(d):
+def independent_rows(d,months=range(3,9)):
     # Calendar arithmetic and Python sets, independent of pandas groupby and snapshot.
     records = list(d[["customer","invoice","date","amount"]].itertuples(index=False,name=None))
     rows = []
-    for m in range(3,9):
+    for m in months:
         t = date(2011,m,1)
         hist = defaultdict(list)
         future = set()
@@ -144,3 +144,4 @@ if __name__=="__main__":
     d = read()
     verify(d,"main")
     verify(d[~d.duplicate],"deduplicated")
+
