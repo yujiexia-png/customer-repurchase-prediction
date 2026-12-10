@@ -1,6 +1,6 @@
 # Predicting 30-day customer repurchase
 
-[Read the report](summary.pdf). This version reports development and validation only. September–November 2011 are reserved for testing.
+[Read the report](summary.pdf). Yujie Xia, MAS, University of Michigan. DATASCI 507. The project predicts which recent customers will purchase again within 30 days.
 
 ## Reproduce the analysis
 
@@ -10,13 +10,13 @@ Use Python 3.12. From the repository root, run the following in PowerShell.
     .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
     .\.venv\Scripts\python.exe run_validation.py --refresh
     .\.venv\Scripts\python.exe verify_validation.py
-    .\.venv\Scripts\python.exe evaluate_fixed.py
+    .\.venv\Scripts\python.exe evaluate_fixed.py --held-out
 
 On macOS or Linux, use python3 to create the environment and .venv/bin/python for subsequent commands. The analysis generates PDF figures directly. Poppler is optional for PNG previews. No account, pretrained weights or previous outputs are needed.
 
 ## Data
 
-D. Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is included unchanged at data/online-retail.zip. The loader checks its SHA-256 and retains only development dates. The scripts derive customer histories and labels locally.
+D. Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is included unchanged at data/online-retail.zip. The loader checks its SHA-256 before processing. The development run excludes test dates. The evaluation command first replays validation and then scores the fixed models on September–November 2011. The scripts derive customer histories and labels locally.
 
 ## Code and expected results
 
@@ -27,7 +27,12 @@ D. Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Le
 - evaluate_fixed.py reloads the fitted parameters and verifies that all validation forecasts and scores match the development decision. Its default mode uses development data only.
 - verify_validation.py checks gradients, date boundaries, reconstructed features, predictions, metrics and paired customer bootstrap intervals.
 
-Generated files appear under results/development. Use main/scores.csv for the report table (month 0 pools June–August), main/monthly.pdf and main/curve.pdf for the figures, and main/state.json for the fitted parameters and interval. The deduplicated directory contains the sensitivity analysis. Timings vary by machine.
+Development files appear under results/development. Use main/scores.csv for the report table (month 0 pools June–August), main/monthly.pdf and main/curve.pdf for the figures, and main/state.json for the fitted parameters and interval. The deduplicated directory contains the sensitivity analysis. Timings vary by machine.
 
-Across 5,953 validation rows, pooled Brier selects the network (0.182363) over logistic regression (0.182473). The paired interval includes zero. These are validation results. The report describes limitations and discloses AI assistance.
+Across 5,953 validation rows, pooled Brier selects the network (0.182363) over logistic regression (0.182473). The paired interval includes zero. The selection and evaluation procedure was recorded in commit f1f1726 before test scoring. The test command does not refit or retune the models.
+
+Under results/held_out, scores.csv contains the test table (month 0 pools all three months), summary.json gives the paired customer bootstrap interval for network minus logistic Brier, and monthly_rates.pdf compares the mean network forecast with observed repurchase. Predictions and CPU timing are also saved. The generated results directory is intentionally excluded from Git.
+
+Expected pooled test Brier scores across 6,535 rows are 0.243627 (constant), 0.240798 (recency), 0.212346 (logistic) and 0.211796 (network). The network predicted 32.28% on average, below the observed 38.90%. See the report for interpretation, limitations and AI disclosure.
+
 

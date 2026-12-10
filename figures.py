@@ -35,3 +35,33 @@ def render(root):
         for name in ("curve","monthly"):
             subprocess.run(["pdftoppm","-singlefile","-scale-to","1000","-png",
                             str(main/(name+".pdf")),str(main/name)],check=True)
+
+
+def held_out_plot(rows, folder):
+    """Compare the selected model's mean forecast with observed monthly rates."""
+    grouped = rows.groupby("month")[["Network","Logistic","y"]].mean()
+    grouped.to_csv(folder/"monthly_rates.csv")
+    c = Canvas(str(folder/"monthly_rates.pdf"), pagesize=(350,200), invariant=1)
+    c.setFont("Helvetica",10)
+    for j,label in enumerate(["Network mean forecast","Observed repurchase"]):
+        x = 42+155*j
+        c.setFillGray(.72 if j==0 else .12)
+        c.rect(x,177,12,10,stroke=0,fill=1)
+        c.setFillGray(0)
+        c.drawString(x+17,178,label)
+    for k in range(6):
+        y = 25+27*k
+        c.setStrokeGray(.85)
+        c.line(36,y,339,y)
+        c.drawRightString(31,y-3,f"{10*k}%")
+    for i,(month,row) in enumerate(grouped.iterrows()):
+        x = 86+100*i
+        c.drawCentredString(x,9,{9:"September",10:"October",11:"November"}[month])
+        for j,key in enumerate(["Network","y"]):
+            p = row[key]
+            left = x-34+35*j
+            c.setFillGray(.72 if j==0 else .12)
+            c.rect(left,25,32,270*p,stroke=0,fill=1)
+            c.setFillGray(0)
+            c.drawCentredString(left+16,29+270*p,f"{100*p:.1f}%")
+    c.save()

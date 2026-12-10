@@ -100,8 +100,11 @@ def main():
     for name,frame in [("predictions",a),("scores",s),("timing",t)]:
         frame.to_csv(folder/(name+".csv"),index=False)
     (folder/"summary.json").write_text(json.dumps(info,indent=2))
+    from figures import held_out_plot
+    held_out_plot(a,folder)
     print(s.to_string(index=False),info)
 
 
 if __name__=="__main__":
     main()
+
